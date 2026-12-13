@@ -1,21 +1,37 @@
 <div class="content">
     <div class="row">
         <div class="col-md-9">
-            <div class="row space-between">
-                <div>
-                    <h1 class="text-primary">Hola Fatima, debes</h1>
+
+            <h1 class="text-primary">
+                ¡Hola,
+                <?= htmlspecialchars($data['user']['name'] . ' ' . $data['user']['last_name']); ?>!
+            </h1>
+
+            <p>Aquí tienes el resumen de tus deudas del mes.</p>
+
+            <div class="row flex-start">
+                <div class="column">
                     <h1 class="text-primary">$<?= $data['total']; ?></h1>
+                    <p>Deuda total</p>
+                </div>
+
+                <div class="column">
+                    <h1 class="text-primary">$<?= $data['total']; ?></h1>
+                    <p>Total abonado</p>
                 </div>
             </div>
+            <?php include('pendingDebtList.php');?>
             <?php include('debtList.php'); ?>
+            
+
         </div>
+
         <div class="col-md-3">
             <?php include('creditCardDebts.php'); ?>
             <?php include('contactList.php'); ?>
         </div>
     </div>
 </div>
-
 <?php include('payDebt.php'); ?>
 <?php include('editDebt.php'); ?>
 <?php include('deleteDebt.php'); ?>
@@ -53,7 +69,7 @@
         // 1. PAGAR DEUDA
         document.querySelectorAll("[data-open-pay]").forEach((button) => {
             button.addEventListener("click", () => {
-                const { id, contact, amount } = button.dataset;
+                const {id, contact, amount} = button.dataset;
 
                 document.getElementById("pay-debt-id").value = id;
                 document.getElementById("pay-contact").textContent = contact;

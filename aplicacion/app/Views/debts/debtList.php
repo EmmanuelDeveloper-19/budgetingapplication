@@ -1,11 +1,7 @@
-    <div class="row space-between">
+<div class="row space-between">
     <div class="capsule">
-        <p>Lista de deudas</p>
+        <p>Historial de deudas</p>
     </div>
-
-    <a class="btn btn-primary" href="<?= PATH . 'debtController/debtCreate' ?>">
-        Agregar deuda
-    </a>
 </div>
 
 <table class="table">

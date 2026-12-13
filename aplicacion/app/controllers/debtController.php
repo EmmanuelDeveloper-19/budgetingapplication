@@ -12,6 +12,8 @@ class DebtController extends Controller
 
         $user_id = $userData['id'];
 
+        $userInfo = $userModel->getUserProfileInfo($user_id);
+
         $creditCards = $creditCardModel->getByUserId($user_id);
         $contacts = $debtModel->getContactWithAmount($user_id);
         $debts = $debtModel->getDebtsByUserId($user_id);
@@ -21,7 +23,8 @@ class DebtController extends Controller
             'creditCards' => $creditCards,
             'contacts' => $contacts,
             'debts' => $debts,
-            'total' => $totalDebt
+            'total' => $totalDebt,
+            'user' => $userData
         ]);
     }
 

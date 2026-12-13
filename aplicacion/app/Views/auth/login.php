@@ -11,56 +11,79 @@
 </head>
 
 <body>
+
     <div class="container-login">
         <div class="card bg-white card-sm">
-            <h1 class="text-heading-lg text-primary">Iniciar Sesión</h1>
+
+            <h1 class="text-heading-lg text-primary text-center">
+                Iniciar Sesión
+            </h1>
+
+            <p class="text-secondary text-sm text-center">
+                Bienvenido de nuevo. Ingresa tus credenciales.
+            </p>
+
             <?php if (isset($data['error']) && $data['error']): ?>
-                <div class="glass-alert">
+                <div class="glass-alert text-danger text-sm font-medium">
                     <?= htmlspecialchars($data['error']) ?>
                 </div>
             <?php endif; ?>
 
             <form method="POST" action="<?= PATH ?>login" class="mt-10">
+
                 <input type="hidden" name="type" value="login">
 
                 <div class="field-group">
-                    <label for="username" class="field-label">Usuario</label>
+                    <label for="username" class="field-label text-primary font-medium">
+                        Usuario
+                    </label>
+
                     <input type="text" id="username" name="username" class="field-control"
                         placeholder="usuario@ejemplo.com" required autocomplete="username">
                 </div>
 
                 <div class="field-group">
-                    <label for="password" class="field-label">Contraseña</label>
+                    <label for="password" class="field-label text-primary font-medium">
+                        Contraseña
+                    </label>
+
                     <div class="field-control-wrap">
                         <input type="password" id="password" name="password" class="field-control"
                             placeholder="Introduce tu contraseña" required autocomplete="current-password">
+
                         <button type="button" class="field-icon-btn" onclick="togglePassword()">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
+
                     <div class="row flex-end" style="margin-top: 10px;">
-                        <a href="" class="link-muted">¿Ólvidaste tu contraseña?</a>
+                        <a href="" class="text-brand text-sm font-medium">
+                            ¿Olvidaste tu contraseña?
+                        </a>
                     </div>
                 </div>
 
-
                 <div class="field-group">
                     <button type="submit" class="btn btn-primary w100">
-                        Ingresar
+                        <span class="text-white font-semibold">
+                            Ingresar
+                        </span>
                     </button>
                 </div>
 
                 <div class="link-row">
-                    <a href="<?= PATH ?>login/register" class="link-muted">
-                        ¿No tienes cuenta? Regístrate
-                    </a>
-                    <a href="#" class="link-muted">
-                        ¿Olvidaste tu contraseña?
-                    </a>
+                    <span class="text-secondary text-sm">
+                        ¿No tienes cuenta?
+                        <a href="<?= PATH ?>login/register" class="text-brand font-semibold">
+                            Regístrate
+                        </a>
+                    </span>
                 </div>
+
             </form>
         </div>
     </div>
+
 
     <script>
         function togglePassword() {
