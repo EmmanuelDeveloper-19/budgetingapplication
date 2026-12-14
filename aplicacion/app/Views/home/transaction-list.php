@@ -58,7 +58,7 @@ $meses = [
             $sign = $isExpense ? '-' : '+';
             ?>
 
-            <div class="card glass-panel row space-between">
+            <div class="card glass-without-shadow row space-between">
 
                 <div class="row">
 

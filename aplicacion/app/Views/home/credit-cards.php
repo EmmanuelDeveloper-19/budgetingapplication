@@ -1,4 +1,4 @@
-<div class="card content flex-start">
+<div class="card content flex-start glass">
 
     <div class="capsule">
         <p>Tarjetas de crédito</p>

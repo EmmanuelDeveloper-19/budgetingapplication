@@ -13,9 +13,9 @@
 <body>
 
     <div class="container-login">
-        <div class="card bg-white card-sm">
+        <div class="card card-sm">
 
-            <h1 class="text-heading-lg text-primary text-center">
+            <h1 class="text-title text-center">
                 Iniciar Sesión
             </h1>
 
@@ -57,7 +57,7 @@
                     </div>
 
                     <div class="row flex-end" style="margin-top: 10px;">
-                        <a href="" class="text-brand text-sm font-medium">
+                        <a href="" class="link-muted text-sm font-medium">
                             ¿Olvidaste tu contraseña?
                         </a>
                     </div>

@@ -2,7 +2,7 @@
 
 <div class="row column-reverse">
     <div class="col-md-3 gap-10">
-        <div class="card content flex-start">
+        <div class="card content flex-start glass">
 
             <div class="capsule">
                 <p>Patrimonio neto</p>
