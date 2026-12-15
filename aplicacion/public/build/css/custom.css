@@ -2307,3 +2307,886 @@ textarea.field-control {
     flex: 1;
   }
 }
+
+/* =========================================================
+   TRANSACCIONES: lista agrupada por día + modales
+   Pega este bloque al final de tu hoja de estilos.
+   Solo usa tus tokens (--brand, --card, --border, --text...).
+========================================================= */
+
+/* ---------- Lista ---------- */
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.tx-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-group-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  background: var(--bg);
+}
+
+.tx-group-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+}
+
+.tx-group-balance {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-group-body {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Fila ---------- */
+
+.tx-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tx-item:last-child {
+  border-bottom: 0;
+}
+
+.tx-item:hover {
+  background: var(--card-alt);
+}
+
+.tx-item:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.tx-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+
+.tx-icon.expense,
+.tx-badge.expense {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.tx-icon.income,
+.tx-badge.income {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.tx-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tx-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-amount {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tx-amount.expense,
+.tx-group-balance.expense,
+.tx-hero-amount.expense {
+  color: var(--danger);
+}
+
+.tx-amount.income,
+.tx-group-balance.income,
+.tx-hero-amount.income {
+  color: var(--success);
+}
+
+.tx-chevron {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.tx-item:hover .tx-chevron {
+  color: var(--brand);
+  transform: translateX(2px);
+}
+
+/* ---------- Estado vacío ---------- */
+
+.tx-empty {
+  min-height: 260px;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--border);
+}
+
+.tx-empty i {
+  font-size: 2rem;
+  color: var(--brand);
+}
+
+.tx-empty strong {
+  color: var(--text);
+}
+
+.tx-empty p {
+  color: var(--text-muted);
+}
+
+/* ---------- Modales ---------- */
+
+.app-modal.tx-modal {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.app-modal.tx-modal::backdrop {
+  background: rgb(15 10 31 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.app-modal.tx-modal[open] {
+  animation: txModalIn 0.18s ease-out;
+}
+
+@keyframes txModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tx-modal .modal-header,
+.tx-modal .modal-footer {
+  border-color: var(--border);
+}
+
+.tx-modal .modal-header h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.tx-modal .modal-header p,
+.tx-modal .modal-close,
+.tx-modal .text-secondary {
+  color: var(--text-muted);
+}
+
+.tx-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Botones dentro de los modales, con los colores de tu marca */
+.app-modal.tx-modal .modal-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-full);
+}
+
+.app-modal.tx-modal .modal-footer .btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--text-on-brand);
+}
+
+.app-modal.tx-modal .modal-footer .btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+.app-modal.tx-modal .modal-footer .btn-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-modal.tx-modal .modal-footer .btn-secondary:hover {
+  background: var(--card-alt);
+}
+
+.app-modal.tx-modal .modal-footer .btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-ghost-danger {
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--danger);
+  transition: background 0.2s ease;
+}
+
+.app-modal.tx-modal .modal-footer .btn-ghost-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.app-modal.tx-modal .modal-footer .btn-ghost-danger:hover {
+  background: var(--danger-bg);
+}
+
+.tx-footer-split {
+  justify-content: space-between;
+}
+
+/* ---------- Detalle ---------- */
+
+.tx-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.tx-hero-amount {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-badge {
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.tx-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.tx-facts>div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.tx-facts>div:last-child {
+  border-bottom: 0;
+}
+
+.tx-facts dt {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.tx-facts dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Formulario de edición ---------- */
+
+.tx-modal .field-group {
+  margin-bottom: 0;
+}
+
+.tx-modal .field-control {
+  color: var(--text);
+}
+
+.tx-modal textarea.field-control {
+  border-radius: var(--radius-md);
+}
+
+.tx-modal .field-control-wrap--amount .field-prefix {
+  color: var(--brand);
+}
+
+.tx-label {
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+}
+
+.tx-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.tx-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tx-segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 11px 14px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tx-segment input:checked+span.expense {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.tx-segment input:checked+span.income {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.tx-segment input:focus-visible+span {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Confirmar eliminación ---------- */
+
+.tx-delete-body {
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.tx-delete-body h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.tx-delete-summary {
+  margin: var(--space-2) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .tx-item {
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .tx-chevron {
+    display: none;
+  }
+
+  .tx-amount {
+    font-size: var(--text-md);
+  }
+
+  .tx-hero-amount {
+    font-size: var(--text-xl);
+  }
+
+  .app-modal.tx-modal .modal-footer .btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .app-modal.tx-modal[open],
+  .tx-chevron,
+  .tx-item {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   REPORTE DE TRANSACCIONES
+   Pega este bloque al final de tu hoja de estilos.
+   Reutiliza tus tokens y las clases .table, .badge-*, .field-control.
+========================================================= */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Resumen ---------- */
+
+.rp-summary {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.rp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.rp-stat .rp-icon {
+  margin-bottom: var(--space-2);
+}
+
+.rp-stat-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+.rp-stat-value {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rp-stat small {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Único elemento con color de marca pleno: el balance */
+.rp-stat--balance {
+  justify-content: flex-end;
+  color: var(--text-on-brand);
+  background: var(--brand-gradient);
+  border-color: transparent;
+  box-shadow: var(--shadow-brand);
+}
+
+.rp-stat--balance .rp-stat-label,
+.rp-stat--balance small {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.rp-stat--balance .rp-stat-value {
+  font-size: var(--text-2xl);
+}
+
+/* ---------- Iconos por tipo ---------- */
+
+.rp-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.rp-icon.income {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.rp-icon.payment {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.rp-icon.pending {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+/* ---------- Barra de herramientas ---------- */
+
+.rp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.rp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rp-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 14px;
+  font-family: var(--font-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.rp-filter:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.rp-filter:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.rp-filter.is-active {
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.rp-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  font-size: var(--text-xs);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: var(--radius-full);
+}
+
+.rp-filter.is-active .rp-count {
+  background: rgb(255 255 255 / 22%);
+  color: inherit;
+}
+
+.rp-search {
+  position: relative;
+  width: min(100%, 300px);
+}
+
+.rp-search i {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.rp-search .field-control {
+  padding-left: 42px;
+}
+
+/* ---------- Tabla ---------- */
+
+.rp-table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.table.report-table {
+  background: transparent;
+  border-radius: 0;
+}
+
+.report-table th {
+  padding: 1rem;
+  font-size: var(--text-xs);
+}
+
+.report-table td {
+  padding: 0.9rem 1rem;
+}
+
+.report-table tbody tr[hidden] {
+  display: none;
+}
+
+.rp-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rp-name-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rp-name-text strong {
+  font-weight: var(--weight-bold);
+}
+
+/* El método debajo del nombre solo aparece en móvil */
+.rp-sub {
+  display: none;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.rp-method {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.rp-method i {
+  width: 16px;
+  text-align: center;
+  color: var(--brand);
+}
+
+.rp-date {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table .amount-col.payment {
+  color: var(--danger);
+}
+
+.table .amount-col.pending {
+  color: var(--warning);
+}
+
+.rp-footnote {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* ---------- Estado vacío ---------- */
+
+.rp-empty {
+  min-height: 260px;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--border);
+}
+
+.rp-empty i {
+  font-size: 2rem;
+  color: var(--brand);
+}
+
+.rp-empty strong {
+  color: var(--text);
+}
+
+.rp-empty p {
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .rp-summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rp-stat--balance {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .rp-summary {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .rp-stat {
+    padding: var(--space-4);
+  }
+
+  .rp-search {
+    width: 100%;
+  }
+
+  .rp-footnote {
+    text-align: center;
+  }
+
+  /* La tabla pasa a tarjetas apiladas */
+  .rp-table-wrap {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .table.report-table {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .report-table thead,
+  .report-table .col-index,
+  .report-table .rp-method-cell {
+    display: none;
+  }
+
+  .report-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .report-table tbody tr[data-type] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name amount"
+      "type date";
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .report-table tbody tr[data-type]:hover {
+    background: var(--card);
+  }
+
+  .report-table tbody tr[hidden] {
+    display: none;
+  }
+
+  .report-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .report-table .rp-name-cell {
+    grid-area: name;
+    min-width: 0;
+  }
+
+  .report-table .amount-col {
+    grid-area: amount;
+    font-size: var(--text-md);
+  }
+
+  .report-table td:nth-child(4) {
+    grid-area: type;
+  }
+
+  .report-table .rp-date {
+    grid-area: date;
+    text-align: right;
+  }
+
+  .rp-sub {
+    display: block;
+  }
+
+  .report-table .rp-no-results td {
+    display: block;
+  }
+}
