@@ -25,7 +25,7 @@
                 </a>
             </li>
             <li>
-                <a href="<?= PATH . 'wishlistController/index';?>">
+                <a href="<?= PATH . 'wishListController/index';?>">
                     <i class="fas fa-gift"></i>
                     Lista de deseos
                 </a>

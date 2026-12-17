@@ -3190,3 +3190,1309 @@ textarea.field-control {
     display: block;
   }
 }
+
+/* =========================================================
+   PANEL DE DEUDAS (zona principal)
+   Pega este bloque al final de tu hoja de estilos.
+   Solo usa tus tokens y reutiliza .table, .badge-* y .amount-col.
+========================================================= */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.db-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- Bloques base ---------- */
+
+.db-card {
+  padding: var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.db-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-6);
+}
+
+.db-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.db-section-head--wrap {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.db-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+}
+
+.db-subtitle {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.db-subtitle strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  background: var(--card-alt);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.db-empty i {
+  font-size: 1.8rem;
+  color: var(--brand);
+}
+
+.db-empty strong {
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.db-empty span {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+/* ---------- Avatar (iniciales o tarjeta) ---------- */
+
+.db-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: var(--radius-full);
+}
+
+.db-avatar.is-card {
+  border-radius: var(--radius-sm);
+}
+
+.db-avatar--sm {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  font-size: var(--text-xs);
+}
+
+/* ---------- Próximos vencimientos ---------- */
+
+.db-due-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+}
+
+.db-due {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.db-due:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.db-due-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.db-due-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.db-due-who strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-due-who span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-due-amount {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-due-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.db-when {
+  padding: 3px 10px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-full);
+}
+
+.db-when.danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.db-when.warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.db-when.calm {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.db-due-date {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---------- Pagos del mes ---------- */
+
+.db-month-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--space-3);
+}
+
+.db-month-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+.db-month-remaining {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.db-progress {
+  height: 12px;
+  overflow: hidden;
+  background: var(--brand-soft);
+  border-radius: var(--radius-full);
+}
+
+.db-progress--sm {
+  height: 6px;
+}
+
+.db-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--brand-gradient);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.db-progress.is-done .db-progress-fill {
+  background: var(--success);
+}
+
+.db-month-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.db-month-stats dt {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.db-month-stats dd {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.db-month-stats dd.is-success {
+  color: var(--success);
+}
+
+.db-month-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.db-month-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.db-month-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.db-done {
+  color: var(--success);
+}
+
+.db-month-amounts {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.db-month-amounts span {
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+/* ---------- Gráfica de barras ---------- */
+
+.db-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.db-bar-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.db-bar-name {
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-bar-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.db-bar-value span {
+  margin-left: var(--space-1);
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+}
+
+.db-bar-track {
+  height: 14px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.db-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  opacity: 0.45;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.db-bar-fill.is-top {
+  background: var(--brand-gradient);
+  opacity: 1;
+}
+
+/* ---------- Histórico ---------- */
+
+.db-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.db-filter {
+  padding: 8px 14px;
+  font-family: var(--font-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.db-filter:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.db-filter:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.db-filter.is-active {
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.db-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.table.db-table {
+  min-width: 620px;
+  border-radius: 0;
+}
+
+.db-table tbody tr[hidden] {
+  display: none;
+}
+
+.db-table .db-date {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.db-table .db-concept {
+  color: var(--text-muted);
+}
+
+.db-who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--weight-medium);
+}
+
+.db-table tfoot td {
+  padding: 1rem 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  background: var(--brand-soft);
+  color: var(--text);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .db-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .db-card {
+    padding: var(--space-4);
+  }
+
+  .db-month-remaining {
+    font-size: var(--text-xl);
+  }
+
+  .db-month-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .db-month-stats dd {
+    font-size: var(--text-sm);
+  }
+
+  .db-filters {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .db-due,
+  .db-progress-fill,
+  .db-bar-fill {
+    transition: none;
+  }
+
+  .db-due:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   LISTA DE DESEOS + COCHINITO
+   Pega este bloque al final de tu hoja de estilos.
+   Usa solo tus tokens y reutiliza .field-control, .btn,
+   .app-modal y las clases .modal-*.
+========================================================= */
+
+.wl-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---------- Encabezado ---------- */
+
+.wl-heading {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.wl-lead {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.wl-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+}
+
+.wl-sub {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.wl-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.wl-count {
+  min-width: 26px;
+  padding: 2px 9px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: var(--radius-full);
+}
+
+.wl-card {
+  padding: var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.wl-card>.wl-title {
+  margin-bottom: var(--space-4);
+}
+
+.wl-card>.wl-section-head {
+  align-items: flex-start;
+}
+
+/* ---------- Resumen ---------- */
+
+.wl-summary {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.wl-piggy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  color: var(--text-on-brand);
+  background: var(--brand-gradient);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-brand);
+}
+
+.wl-piggy-icon {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: rgb(255 255 255 / 20%);
+  border-radius: var(--radius-lg);
+}
+
+.wl-piggy-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.wl-piggy-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  opacity: 0.9;
+}
+
+.wl-piggy-amount {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.wl-piggy-track {
+  height: 8px;
+  margin: var(--space-2) 0 var(--space-1);
+  overflow: hidden;
+  background: rgb(255 255 255 / 25%);
+  border-radius: var(--radius-full);
+}
+
+.wl-piggy-track span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.wl-piggy small {
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+.wl-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.wl-stat-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+.wl-stat-value {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.wl-stat small {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---------- Formulario de alta ---------- */
+
+.wl-add {
+  display: grid;
+  grid-template-columns: 1fr 220px auto;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.wl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.wl-field label,
+.wl-monthly label,
+.wl-modal .field-group label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+}
+
+.wl-add .field-control,
+.wl-monthly .field-control,
+.wl-modal .field-control {
+  color: var(--text);
+}
+
+.wl-add .field-prefix,
+.wl-monthly .field-prefix,
+.wl-modal .field-prefix {
+  color: var(--brand);
+}
+
+.wl-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding-inline: var(--space-6);
+}
+
+/* ---------- Tarjetas de deseos ---------- */
+
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.wl-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wl-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.wl-item.is-done {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.wl-item-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wl-item-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+}
+
+.wl-item.is-done .wl-item-icon {
+  color: var(--success);
+  background: var(--card);
+}
+
+.wl-item-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-item-title h3 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl-item-title span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.wl-pct {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-pill {
+  padding: 3px 10px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  border-radius: var(--radius-full);
+}
+
+.badge-pill.success {
+  color: var(--success);
+  background: var(--card);
+  border: 1px solid var(--success);
+}
+
+.wl-saved {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.wl-saved strong {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-saved span {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.wl-bar {
+  height: 10px;
+  overflow: hidden;
+  background: var(--brand-soft);
+  border-radius: var(--radius-full);
+}
+
+.wl-bar span {
+  display: block;
+  height: 100%;
+  background: var(--brand-gradient);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.wl-bar.is-done {
+  background: var(--card);
+}
+
+.wl-bar.is-done span {
+  background: var(--success);
+}
+
+.wl-left {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.wl-left strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-item.is-done .wl-left {
+  color: var(--success);
+  font-weight: var(--weight-medium);
+}
+
+.wl-eta {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+}
+
+.wl-eta:empty {
+  display: none;
+}
+
+.wl-deposit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ---------- Recomendaciones ---------- */
+
+.wl-monthly {
+  display: grid;
+  grid-template-columns: auto 200px 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.wl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.wl-chip {
+  padding: 8px 14px;
+  font-family: var(--font-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--brand);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-chip:hover {
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.wl-chip:focus-visible,
+.wl-plan:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.wl-insight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-radius: var(--radius-md);
+}
+
+.wl-insight:has(#wl-all-text:empty) {
+  display: none;
+}
+
+.wl-rec-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.wl-rec {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.wl-rec:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.wl-rec-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wl-rec-main strong {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+
+.wl-rec-left {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.wl-rec-eta {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wl-rec-eta strong {
+  font-size: inherit;
+  color: var(--text);
+}
+
+.wl-plans {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.wl-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  min-width: 92px;
+  font-family: var(--font-primary);
+  color: var(--text);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wl-plan span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.wl-plan strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-plan:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+/* ---------- Estado vacío ---------- */
+
+.wl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-4);
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.wl-empty i {
+  font-size: 2rem;
+  color: var(--brand);
+}
+
+.wl-empty span {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---------- Modal de abono ---------- */
+
+.app-modal.wl-modal {
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.app-modal.wl-modal::backdrop {
+  background: rgb(15 10 31 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.app-modal.wl-modal[open] {
+  animation: wlModalIn 0.18s ease-out;
+}
+
+@keyframes wlModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wl-modal .modal-header,
+.wl-modal .modal-footer {
+  border-color: var(--border);
+}
+
+.wl-modal .modal-header h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.wl-modal .modal-header p,
+.wl-modal .modal-close {
+  color: var(--text-muted);
+}
+
+.wl-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.wl-modal-heading p {
+  overflow-wrap: anywhere;
+}
+
+.wl-modal-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.wl-modal-nums {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-modal-nums strong {
+  color: var(--text);
+}
+
+.wl-preview {
+  min-height: 1.4em;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wl-preview.is-success {
+  color: var(--success);
+  font-weight: var(--weight-bold);
+}
+
+.app-modal.wl-modal .modal-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-full);
+}
+
+.app-modal.wl-modal .modal-footer .btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--text-on-brand);
+}
+
+.app-modal.wl-modal .modal-footer .btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+.app-modal.wl-modal .modal-footer .btn-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-modal.wl-modal .modal-footer .btn-secondary:hover {
+  background: var(--card-alt);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .wl-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wl-piggy {
+    grid-column: 1 / -1;
+  }
+
+  .wl-monthly {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .wl-rec {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wl-page {
+    padding: var(--space-3);
+  }
+
+  .wl-heading {
+    font-size: var(--text-xl);
+  }
+
+  .wl-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-piggy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .wl-piggy-body {
+    width: 100%;
+  }
+
+  .wl-piggy-amount {
+    font-size: var(--text-xl);
+  }
+
+  .wl-stat,
+  .wl-card,
+  .wl-item {
+    padding: var(--space-4);
+  }
+
+  .wl-add {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-add-btn {
+    width: 100%;
+  }
+
+  .wl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-plans {
+    width: 100%;
+  }
+
+  .wl-plan {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-modal.wl-modal .modal-footer .btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .app-modal.wl-modal[open] {
+    animation: none;
+  }
+
+  .wl-item,
+  .wl-bar span,
+  .wl-piggy-track span {
+    transition: none;
+  }
+
+  .wl-item:hover {
+    transform: none;
+  }
+}
